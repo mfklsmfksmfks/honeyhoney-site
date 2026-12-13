@@ -447,4 +447,57 @@ Ateliers d’innovation</p>
 
 
 
+<style id="hh-splash-css">
+#hh-splash{position:fixed;inset:0;z-index:2147483647;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,48px);font-family:poppins-semibold,poppins,sans-serif;opacity:1;transition:opacity .6s ease}
+#hh-splash.hh-hide{opacity:0;pointer-events:none}
+#hh-splash .hh-top,#hh-splash .hh-bot{display:flex;justify-content:space-between;align-items:center;font-family:avenir-lt-w01_35-light1475496,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd}
+#hh-splash .hh-mid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(24px,5vh,56px)}
+#hh-splash h1{margin:0;font-weight:400;font-size:clamp(26px,5.2vw,76px);line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+#hh-splash h1 span{display:block}
+#hh-splash h1 .hh-sec{color:#8f8f8f;font-size:.62em;margin-top:.45em}
+#hh-splash .hh-count{display:flex;gap:clamp(14px,4vw,56px)}
+#hh-splash .hh-unit{display:flex;flex-direction:column;align-items:center;min-width:clamp(56px,10vw,130px)}
+#hh-splash .hh-num{font-size:clamp(40px,8vw,120px);line-height:1;font-variant-numeric:tabular-nums}
+#hh-splash .hh-lab{margin-top:10px;font-family:avenir-lt-w01_35-light1475496,sans-serif;font-size:clamp(9px,1vw,12px);letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd}
+#hh-splash .hh-date{font-family:avenir-lt-w01_35-light1475496,sans-serif;font-size:13px;letter-spacing:.3em;color:#bdbdbd}
+#hh-splash button,#hh-splash a{color:#fff;background:none;border:1px solid #fff;font:inherit;letter-spacing:.2em;text-transform:uppercase;padding:12px 22px;cursor:pointer;text-decoration:none}
+#hh-splash a.hh-mail{border:0;padding:0;color:#bdbdbd}
+#hh-splash button:hover{background:#fff;color:#000}
+@media (max-width:600px){#hh-splash .hh-top span+span{display:none}#hh-splash .hh-bot{flex-direction:column-reverse;gap:18px;align-items:center}}
+</style>
+<div id="hh-splash" role="dialog" aria-label="Honey Honey">
+  <div class="hh-top"><span>Honey Honey · Creative agency</span><span>Paris</span></div>
+  <div class="hh-mid">
+    <h1><span>Un site tout neuf arrive</span><span class="hh-sec">A brand new site is coming!</span></h1>
+    <div class="hh-count" aria-live="polite">
+      <div class="hh-unit"><div class="hh-num" id="hh-d">00</div><div class="hh-lab">Jours</div></div>
+      <div class="hh-unit"><div class="hh-num" id="hh-h">00</div><div class="hh-lab">Heures</div></div>
+      <div class="hh-unit"><div class="hh-num" id="hh-m">00</div><div class="hh-lab">Minutes</div></div>
+      <div class="hh-unit"><div class="hh-num" id="hh-s">00</div><div class="hh-lab">Secondes</div></div>
+    </div>
+    <div class="hh-date">31 . 12 . 2026</div>
+  </div>
+  <div class="hh-bot"><a class="hh-mail" href="mailto:contact@honeyhoney.agency">contact@honeyhoney.agency</a><button type="button" id="hh-enter">Entrer</button></div>
+</div>
+<script>
+(function(){
+  var T=Date.UTC(2026,11,30,23,0,0); /* 31 Dec 2026, 00:00 Paris */
+  var el=document.getElementById('hh-splash');
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var d=Math.max(0,T-Date.now()),s=Math.floor(d/1000);
+    document.getElementById('hh-d').textContent=pad(Math.floor(s/86400));
+    document.getElementById('hh-h').textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById('hh-m').textContent=pad(Math.floor(s%3600/60));
+    document.getElementById('hh-s').textContent=pad(s%60);
+    if(d<=0){el.classList.add('hh-hide');clearInterval(iv)}
+  }
+  var iv=setInterval(tick,1000);tick();
+  document.documentElement.style.overflow='hidden';
+  document.getElementById('hh-enter').addEventListener('click',function(){el.classList.add('hh-hide');document.documentElement.style.overflow='';setTimeout(function(){el.style.display='none'},700)});
+  /* language selector: switch page */
+  var h=document.querySelector('[data-testid="languages-dropdown-handle"]');
+  if(h){h.style.cursor='pointer';h.addEventListener('click',function(e){e.preventDefault();location.href='/en/'})}
+})();
+</script>
 </body></html>
